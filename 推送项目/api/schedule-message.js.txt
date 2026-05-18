@@ -1,0 +1,18 @@
+const db = require('../lib/db');
+const webpush = require('web-push');
+
+webpush.setVapidDetails(
+  `mailto:${process.env.VAPID_EMAIL}`,
+  process.env.VAPID_PUBLIC_KEY,
+  process.env.VAPID_PRIVATE_KEY
+);
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { name, type, msg, time, sub } = req.body;
+  await db.query(`
+    INSERT INTO scheduled_messages(contact_name,message_type,user_message,next_send_at,push_subscription,status)
+    VALUES($1,$2,$3,$4,$5,'pending')
+  `,[name,type,msg,time,sub]);
+  res.status(200).json({ok:true});
+};

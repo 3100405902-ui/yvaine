@@ -1,0 +1,8 @@
+{
+  "name":"定时消息推送",
+  "short_name":"推送助手",
+  "start_url":"/",
+  "display":"standalone",
+  "background_color":"#fff",
+  "theme_color":"#4285f4"
+}

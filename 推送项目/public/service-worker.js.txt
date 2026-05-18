@@ -1,0 +1,7 @@
+self.addEventListener('push',e=>{
+  const data = e.data?.json() || {};
+  self.registration.showNotification(data.title||"提醒",{
+    body:data.body||"有新消息",
+    icon:""
+  });
+});
